@@ -1,0 +1,75 @@
+{
+ "strategies": [
+  {
+   "label": "NSGA-II (try3)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_nsga2_749_aorc_2020_2025",
+   "color": "#1f77b4"
+  },
+  {
+   "label": "Sobol (01)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_sobol30_aorc_2020_2025",
+   "color": "#8c8c8c"
+  },
+  {
+   "label": "TuRBO (02)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_turbo295_aorc_2020_2025",
+   "color": "#d62728"
+  },
+  {
+   "label": "DDS (03)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_dds297_aorc_2020_2025",
+   "color": "#2ca02c"
+  },
+  {
+   "label": "MOGP Pareto (04)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_mogp193_aorc_2020_2025",
+   "color": "#9467bd"
+  }
+ ],
+ "gauges": [
+  "CraneCreek",
+  "Turkey",
+  "EauGallie",
+  "NorthProngSaintSeb",
+  "SouthProngSaintSeb"
+ ],
+ "metrics": [
+  "NSE",
+  "CPM-7CC726",
+  "CPM-63BF51"
+ ],
+ "metric_names": {
+  "NSE": "NSE",
+  "CPM-7CC726": "Distribution only (CPM-7CC726)",
+  "CPM-63BF51": "High Values (CPM-63BF51)"
+ },
+ "criteria": [
+  "Sum"
+ ],
+ "bases": {
+  "mean": "Mean of gauges"
+ },
+ "period": {
+  "runs": [
+   "2020-01-01",
+   "2025-12-31"
+  ],
+  "scored_from": "2020-01-16 00:00",
+  "forcing": "AORC",
+  "config": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration_crb3_03_dds.yaml",
+  "observations": {
+   "CraneCreek": "/home1/nvelasquez/Watersheds/CraneCreek/observations/usgs_02249500_2017_2025_hourly_cms.csv",
+   "Turkey": "/home1/nvelasquez/Watersheds/Turkey/observations/usgs_02250030_2017_2025_daily_cms.csv",
+   "EauGallie": "/home1/nvelasquez/Watersheds/EauGallie/observations/usgs_02249007_2017_2025_hourly_cms.csv",
+   "NorthProngSaintSeb": "/home1/nvelasquez/Watersheds/NorthProngSaintSeb/observations/usgs_02251500_2017_2025_hourly_cms.csv",
+   "SouthProngSaintSeb": "/home1/nvelasquez/Watersheds/SouthProngSaintSeb/observations/usgs_02251000_2017_2025_hourly_cms.csv"
+  },
+  "calibrations": {
+   "NSGA-II (try3)": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration/crb3_nsga2_try3",
+   "Sobol (01)": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration/crb3_01_sobol",
+   "TuRBO (02)": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration/crb3_02_turbo",
+   "DDS (03)": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration/crb3_03_dds",
+   "MOGP Pareto (04)": "/home1/nvelasquez/Watersheds/GaugedCombined/calibration/crb3_04_mogp_pareto"
+  }
+ }
+}
