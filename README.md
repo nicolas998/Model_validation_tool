@@ -11,7 +11,13 @@ several stream gauges.
 - **Flow duration curve / Q-Q plot:** switch between the two next to the
   hydrograph.
 - **Performance summary:** a table of the metrics for each strategy at the
-  selected gauge, and a comparison across all gauges.
+  selected gauge, a year-by-year view of NSE or volume ratio at that gauge, and
+  a comparison across all gauges.
+- **Dataset and year:** pick a data folder (e.g. the calibration example data or
+  the AORC validation runs in `AORC_validation_2020_2025/`) and a calendar year
+  in the sidebar. With a year selected, the map, plots and tables show that
+  year only. NSE and volume ratio are recomputed from the series for that year.
+  The CPM scores are available for all years only.
 
 Observed discharge is shown as measured (m³/s). Each simulated series is
 rescaled to the observed mean (`sim / mean(sim) * mean(obs)`), so the plots
@@ -39,8 +45,9 @@ basin, Florida, from 2017 to 2019:
 | NorthProngSaintSeb | 02251500 | hourly |
 | SouthProngSaintSeb | 02251000 | hourly |
 
-To use your own results, put files with the same layout in a folder and point
-the app at it:
+Any folder next to `app.py` that holds a `meta.json` shows up in the sidebar's
+**Dataset** list. To use results stored elsewhere, point the app at them (this
+folder becomes the default):
 
 ```
 COMPARE_DATA_DIR=/path/to/compare_data streamlit run app.py
