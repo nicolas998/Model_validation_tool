@@ -13,8 +13,11 @@ several stream gauges.
 - **Performance summary:** a table of the metrics for each strategy at the
   selected gauge, a year-by-year view of NSE or volume ratio at that gauge, and
   a comparison across all gauges.
-- **Dataset and year:** pick a data folder (e.g. the calibration example data or
-  the AORC validation runs in `AORC_validation_2020_2025/`) and a calendar year
+- **Dataset and year:** pick a data folder (e.g. the calibration example data,
+  the AORC validation runs in `AORC_validation_2020_2025/`, the 2017–2023
+  calibration runs in `compare_data_2017_2023/`, or those calibrations
+  validated on 2024–2026 with MRMS + HRRR forcing in
+  `compare_MRMS_HRRR_24_26/`) and a calendar year
   in the sidebar. With a year selected, the map, plots and tables show that
   year only. NSE and volume ratio are recomputed from the series for that year.
   The CPM scores are available for all years only.
@@ -59,7 +62,7 @@ COMPARE_DATA_DIR=/path/to/compare_data streamlit run app.py
 
 | File | Contents |
 |---|---|
-| `meta.json` | Strategies (label, color), gauges, metrics and their display names, best-case criteria and bases |
+| `meta.json` | Strategies (label, color; optionally `"running": true` and an `evaluations` count for a run still in progress), gauges, metrics and their display names, best-case criteria and bases, and an optional `period` (forcing, run dates) |
 | `evaluations.parquet` | One row per evaluation: `strategy`, `id`, overall metrics, and per-gauge metrics as `<metric>@<gauge>` |
 | `picks.parquet` | Best case per `strategy`, `gauge`, `criterion` and `basis` (`mean` of gauges or this `gauge`), as `eval_id` |
 | `series_<gauge>.parquet` | Time-indexed (`time_utc`) discharge: an `observed` column and one `<strategy>\|<eval_id>` column per simulation |

@@ -2,8 +2,9 @@
 
 Run with:  streamlit run app.py
 Every folder next to this file that holds a meta.json (the example data in
-./example_data, the AORC validation runs in ./AORC_validation_2020_2025, ...)
-can be picked in the sidebar. COMPARE_DATA_DIR adds another folder and makes it
+./example_data, the AORC validation runs in ./AORC_validation_2020_2025, the
+2017-2023 calibration runs in ./compare_data_2017_2023, their MRMS + HRRR
+validation in ./compare_MRMS_HRRR_24_26, ...) can be picked in the sidebar. COMPARE_DATA_DIR adds another folder and makes it
 the default.
 """
 
@@ -274,9 +275,22 @@ else:
         about.append(f"{period['forcing']} forcing")
     if period.get("runs"):
         about.append(" to ".join(period["runs"]))
+    elif YEARS:  # no period in meta.json: use the years in the series
+        about.append(f"{YEARS[0]}–{YEARS[-1]}" if len(YEARS) > 1 else str(YEARS[0]))
     if period.get("scored_from"):
         about.append(f"scored from {period['scored_from']}")
     st.caption("Showing " + ", ".join(about) + ".")
+
+running = [s for s in meta["strategies"] if s.get("running")]
+if running:
+    st.caption(
+        "Still running, results may change: "
+        + "; ".join(
+            f"**{s['label']}**" + (f" ({s['evaluations']:,} evaluations so far)" if s.get("evaluations") else "")
+            for s in running
+        )
+        + "."
+    )
 
 map_values = []
 for g in gauges.index:

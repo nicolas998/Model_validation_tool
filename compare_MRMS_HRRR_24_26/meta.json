@@ -1,0 +1,63 @@
+{
+ "strategies": [
+  {
+   "label": "TuRBO (17-23)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_turbo240_17_23_mrms_hrrr_2024_2026",
+   "color": "#d62728"
+  },
+  {
+   "label": "DDS (17-23)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_dds298_17_23_mrms_hrrr_2024_2026",
+   "color": "#2ca02c"
+  },
+  {
+   "label": "MOGP Pareto (17-23)",
+   "folder": "/home1/nvelasquez/Watersheds/GaugedCombined/outputs_mogp162_17_23_mrms_hrrr_2024_2026",
+   "color": "#9467bd"
+  }
+ ],
+ "gauges": [
+  "CraneCreek",
+  "Turkey",
+  "EauGallie",
+  "NorthProngSaintSeb",
+  "SouthProngSaintSeb"
+ ],
+ "metrics": [
+  "NSE",
+  "CPM-7CC726",
+  "CPM-63BF51"
+ ],
+ "metric_names": {
+  "NSE": "NSE",
+  "CPM-7CC726": "Distribution only (CPM-7CC726)",
+  "CPM-63BF51": "High Values (CPM-63BF51)"
+ },
+ "criteria": [
+  "Sum"
+ ],
+ "bases": {
+  "mean": "Mean of gauges"
+ },
+ "period": {
+  "runs": [
+   "2024-01-01",
+   "2026-12-08"
+  ],
+  "scored_from": "2024-01-16 00:00",
+  "forcing": "MRMS + HRRR",
+  "config": "/home1/nvelasquez/Watersheds/GaugedCombined/score_obs_2017_2026.yaml",
+  "observations": {
+   "CraneCreek": "/home1/nvelasquez/Watersheds/CraneCreek/observations/usgs_02249500_2017_2026_hourly_cms.csv",
+   "Turkey": "/home1/nvelasquez/Watersheds/Turkey/observations/usgs_02250030_2017_2026_daily_cms.csv",
+   "EauGallie": "/home1/nvelasquez/Watersheds/EauGallie/observations/usgs_02249007_2017_2026_hourly_cms.csv",
+   "NorthProngSaintSeb": "/home1/nvelasquez/Watersheds/NorthProngSaintSeb/observations/usgs_02251500_2017_2026_hourly_cms.csv",
+   "SouthProngSaintSeb": "/home1/nvelasquez/Watersheds/SouthProngSaintSeb/observations/usgs_02251000_2017_2026_hourly_cms.csv"
+  },
+  "calibrations": {
+   "TuRBO (17-23)": "/shared/projects/hydro/nico/DrainingIRL/crb3_turbo_2017_2023",
+   "DDS (17-23)": "/shared/projects/hydro/nico/DrainingIRL/crb3_dds_2017_2023",
+   "MOGP Pareto (17-23)": "/shared/projects/hydro/nico/DrainingIRL/crb3_mogp_2017_2023"
+  }
+ }
+}

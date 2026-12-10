@@ -1,0 +1,53 @@
+{
+ "strategies": [
+  {
+   "label": "TuRBO",
+   "folder": "/shared/projects/hydro/nico/DrainingIRL/crb3_turbo_2017_2023",
+   "color": "#d62728"
+  },
+  {
+   "label": "DDS",
+   "folder": "/shared/projects/hydro/nico/DrainingIRL/crb3_dds_2017_2023",
+   "color": "#2ca02c"
+  },
+  {
+   "label": "MOGP Pareto",
+   "folder": "/shared/projects/hydro/nico/DrainingIRL/crb3_mogp_2017_2023",
+   "color": "#9467bd"
+  },
+  {
+   "label": "NSGA-II (running)",
+   "folder": "/shared/projects/hydro/nico/DrainingIRL/crb3_nsga2_2017_2023",
+   "color": "#1f77b4",
+   "running": true,
+   "evaluations": 520
+  }
+ ],
+ "gauges": [
+  "CraneCreek",
+  "Turkey",
+  "EauGallie",
+  "NorthProngSaintSeb",
+  "SouthProngSaintSeb"
+ ],
+ "metrics": [
+  "NSE",
+  "CPM-7CC726",
+  "CPM-63BF51"
+ ],
+ "metric_names": {
+  "NSE": "NSE",
+  "CPM-7CC726": "Distribution only (CPM-7CC726)",
+  "CPM-63BF51": "High Values (CPM-63BF51)"
+ },
+ "criteria": [
+  "Sum",
+  "NSE",
+  "CPM-7CC726",
+  "CPM-63BF51"
+ ],
+ "bases": {
+  "mean": "Mean of gauges",
+  "gauge": "This gauge"
+ }
+}
