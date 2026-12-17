@@ -49,7 +49,7 @@
   "config": "/home1/nvelasquez/Watersheds/GaugedCombined/score_obs_2017_2026.yaml",
   "observations": {
    "CraneCreek": "/home1/nvelasquez/Watersheds/CraneCreek/observations/usgs_02249500_2017_2026_hourly_cms.csv",
-   "Turkey": "/home1/nvelasquez/Watersheds/Turkey/observations/usgs_02250030_2017_2026_daily_cms.csv",
+   "Turkey": "USGS 02250030 parameter 72137 (tidally filtered discharge), hourly mean of 15-min values, from observations/Turkey.csv (fetch_usgs_observations.py); replaced the daily file on 2026-12-16",
    "EauGallie": "/home1/nvelasquez/Watersheds/EauGallie/observations/usgs_02249007_2017_2026_hourly_cms.csv",
    "NorthProngSaintSeb": "/home1/nvelasquez/Watersheds/NorthProngSaintSeb/observations/usgs_02251500_2017_2026_hourly_cms.csv",
    "SouthProngSaintSeb": "/home1/nvelasquez/Watersheds/SouthProngSaintSeb/observations/usgs_02251000_2017_2026_hourly_cms.csv"
